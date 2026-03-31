@@ -66,7 +66,7 @@ function NurseRegistrationForm() {
     setServerError("");
 
     try {
-      const res = await fetch("http://localhost:8080/api/postNurse", {
+      const res = await fetch("/api/postNurse", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

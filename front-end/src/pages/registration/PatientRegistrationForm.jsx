@@ -40,7 +40,7 @@ const PatientRegistrationForm = () => {
 
     try{
 
-      const res = await fetch("http://localhost:8080/api/postPatient",{
+      const res = await fetch("/api/postPatient",{
         method:"POST",
         headers:{
           "Content-Type":"application/json"

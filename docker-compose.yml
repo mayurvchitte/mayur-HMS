@@ -1,0 +1,32 @@
+version: '3'
+services:
+  node-backend:
+    build: ./back-end
+    container_name: node-backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/hms
+    networks:
+      - app-network
+
+  react-frontend:
+    build: ./front-end
+    container_name: react-frontend
+    ports:
+      - "3000:80"
+    networks:
+      - app-network
+
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    networks:
+      - app-network
+
+networks:
+  app-network:

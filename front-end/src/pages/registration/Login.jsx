@@ -73,10 +73,13 @@ const Login = () => {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("http://localhost:8080/api/login", {
+      const res = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, role: selectedRole }),
+        body: JSON.stringify({
+    email: formData.email,
+    password: formData.password,
+    role: selectedRole }),
       });
       const data = await res.json();
       if (!res.ok) {

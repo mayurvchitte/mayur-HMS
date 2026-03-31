@@ -58,7 +58,7 @@ function DoctorRegistrationForm() {
 
     try{
 
-      const res = await fetch("http://localhost:8080/api/postDoc",{
+      const res = await fetch("/api/postDoc",{
         method:"POST",
         headers:{
           "Content-Type":"application/json"
